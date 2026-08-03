@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stick War: Legacy — Field Manual</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root{
+    --ink:#1c1a17;
+    --paper:#eee7d8;
+    --paper-dim:#e2d9c4;
+    --gold:#c99a2e;
+    --gold-bright:#e8b93f;
+    --blood:#7c2b26;
+    --stone:#6b665c;
+    --stone-line: rgba(28,26,23,0.18);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Oswald', sans-serif;
+    line-height:1.6;
+  }
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px 80px;}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    padding:70px 24px 50px;
+    background:
+      linear-gradient(180deg, rgba(28,26,23,0.2), rgba(28,26,23,0.85)),
+      repeating-linear-gradient(115deg, #23201b 0 2px, #1c1a17 2px 40px);
+    border-bottom:4px solid var(--gold);
+    text-align:center;
+  }
+  .eyebrow{
+    font-family:'Oswald',sans-serif;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--gold-bright);
+    margin-bottom:18px;
+  }
+  h1.title{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(42px, 9vw, 84px);
+    letter-spacing:0.04em;
+    margin:0;
+    color:var(--paper);
+    text-shadow: 0 3px 0 rgba(0,0,0,0.5);
+  }
+  .subtitle{
+    font-family:'Source Serif 4', serif;
+    font-style:italic;
+    color:var(--stone);
+    font-size:18px;
+    max-width:520px;
+    margin:14px auto 0;
+    color:#b9b2a2;
+  }
+
+  .stick-row{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-top:32px;
+  }
+  .stick-row svg{width:40px;height:60px;}
+
+  /* ---------- NAV STRIP ---------- */
+  nav.contents{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    background:var(--paper);
+    color:var(--ink);
+    border-bottom:4px solid var(--ink);
+  }
+  nav.contents a{
+    flex:1 1 auto;
+    text-align:center;
+    padding:14px 10px;
+    color:var(--ink);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    border-right:1px solid var(--stone-line);
+    transition:background 0.15s ease;
+  }
+  nav.contents a:last-child{border-right:none;}
+  nav.contents a:hover{background:var(--paper-dim);}
+
+  /* ---------- BODY ---------- */
+  main{background:var(--paper); color:var(--ink);}
+  section{
+    padding:56px 24px;
+    border-bottom:1px solid var(--stone-line);
+  }
+  section:last-of-type{border-bottom:none;}
+
+  .section-inner{max-width:800px;margin:0 auto;}
+
+  .kicker{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:14px;
+    letter-spacing:0.3em;
+    color:var(--blood);
+    text-transform:uppercase;
+  }
+  h2{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(30px,5vw,44px);
+    letter-spacing:0.02em;
+    margin:4px 0 22px;
+    color:var(--ink);
+  }
+  p{font-size:16px; margin:0 0 16px; color:#2c2822;}
+  strong{color:var(--blood);}
+
+  ul.plain{padding-left:20px; margin:0 0 16px;}
+  ul.plain li{margin-bottom:8px;}
+
+  /* callout */
+  .callout{
+    border-left:4px solid var(--gold);
+    background:rgba(201,154,46,0.12);
+    padding:14px 18px;
+    margin:20px 0;
+    font-family:'Source Serif 4', serif;
+    font-size:15px;
+  }
+
+  /* unit table */
+  .unit-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:8px;
+    font-size:14.5px;
+  }
+  .unit-table th{
+    font-family:'Bebas Neue', sans-serif;
+    letter-spacing:0.06em;
+    text-align:left;
+    background:var(--ink);
+    color:var(--gold-bright);
+    padding:10px 12px;
+  }
+  .unit-table td{
+    padding:12px;
+    border-bottom:1px solid var(--stone-line);
+    vertical-align:top;
+  }
+  .unit-table tr:nth-child(even) td{background:rgba(28,26,23,0.04);}
+  .tag{
+    display:inline-block;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    padding:2px 8px;
+    border-radius:2px;
+    color:var(--paper);
+  }
+  .tag.gold{background:var(--gold);}
+  .tag.blood{background:var(--blood);}
+  .tag.stone{background:var(--stone);}
+
+  /* progression steps */
+  .steps{list-style:none; margin:0; padding:0;}
+  .steps li{
+    display:grid;
+    grid-template-columns:56px 1fr;
+    gap:16px;
+    padding:18px 0;
+    border-top:1px solid var(--stone-line);
+  }
+  .steps li:first-child{border-top:none;}
+  .step-num{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:34px;
+    color:var(--gold);
+    line-height:1;
+  }
+  .step-body h3{
+    margin:0 0 6px;
+    font-family:'Oswald', sans-serif;
+    font-size:17px;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+  }
+  .step-body p{margin:0; font-size:15px;}
+
+  /* tip grid */
+  .tip-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:16px;
+    margin-top:10px;
+  }
+  .tip-card{
+    background:var(--ink);
+    color:var(--paper);
+    padding:18px;
+    border-top:3px solid var(--gold);
+  }
+  .tip-card h4{
+    margin:0 0 8px;
+    font-family:'Bebas Neue', sans-serif;
+    font-size:19px;
+    color:var(--gold-bright);
+    letter-spacing:0.02em;
+  }
+  .tip-card p{color:#d8d2c2; font-size:14px; margin:0;}
+
+  footer{
+    text-align:center;
+    padding:30px 24px 50px;
+    background:var(--ink);
+    color:var(--stone);
+    font-size:13px;
+    letter-spacing:0.05em;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">A Player's Field Manual</div>
+  <h1 class="title">STICK WAR LEGACY</h1>
+  <p class="subtitle">Everything you need <a href="https://stickwarlegacy.app/">stick war legacy 999 army</a>   to build an army, mine the gold, and march the enemy statue into the dirt.</p>
+  <div class="stick-row">
+    <svg viewBox="0 0 40 60"><line x1="20" y1="8" x2="20" y2="34" stroke="#e8e4d9" stroke-width="3"/><circle cx="20" cy="6" r="6" fill="none" stroke="#e8e4d9" stroke-width="3"/><line x1="20" y1="14" x2="6" y2="24" stroke="#e8e4d9" stroke-width="3"/><line x1="20" y1="14" x2="34" y2="10" stroke="#e8e4d9" stroke-width="3"/><line x1="20" y1="34" x2="8" y2="56" stroke="#e8e4d9" stroke-width="3"/><line x1="20" y1="34" x2="30" y2="56" stroke="#e8e4d9" stroke-width="3"/></svg>
+    <svg viewBox="0 0 40 60"><line x1="20" y1="8" x2="20" y2="34" stroke="#c99a2e" stroke-width="3"/><circle cx="20" cy="6" r="6" fill="none" stroke="#c99a2e" stroke-width="3"/><line x1="20" y1="14" x2="4" y2="18" stroke="#c99a2e" stroke-width="3"/><line x1="20" y1="14" x2="34" y2="20" stroke="#c99a2e" stroke-width="3"/><line x1="20" y1="34" x2="8" y2="56" stroke="#c99a2e" stroke-width="3"/><line x1="20" y1="34" x2="30" y2="56" stroke="#c99a2e" stroke-width="3"/></svg>
+    <svg viewBox="0 0 40 60"><line x1="20" y1="8" x2="20" y2="34" stroke="#e8e4d9" stroke-width="3"/><circle cx="20" cy="6" r="6" fill="none" stroke="#e8e4d9" stroke-width="3"/><line x1="20" y1="14" x2="8" y2="8" stroke="#e8e4d9" stroke-width="3"/><line x1="20" y1="14" x2="34" y2="24" stroke="#e8e4d9" stroke-width="3"/><line x1="20" y1="34" x2="8" y2="56" stroke="#e8e4d9" stroke-width="3"/><line x1="20" y1="34" x2="30" y2="56" stroke="#e8e4d9" stroke-width="3"/></svg>
+  </div>
+</header>
+
+<nav class="contents">
+  <a href="#basics">Basics</a>
+  <a href="#gold">Gold & Mining</a>
+  <a href="#units">Units</a>
+  <a href="#progression">Progression</a>
+  <a href="#tips">Battle Tips</a>
+</nav>
+
+<main>
+
+  <section id="basics">
+    <div class="section-inner">
+      <div class="kicker">Chapter One</div>
+      <h2>The Basics</h2>
+      <p>Stick War: Legacy is a side-on strategy game. Your nation, <strong>Order</strong>, controls one leader unit that can wield different weapons, plus an army you recruit, upgrade, and march across a single lane toward the enemy statue.</p>
+      <p>Every match plays out on the same simple axis: your base sits on one side, the enemy's sits on the other, and armies clash in the open field between. Win by destroying the enemy statue while defending your own — lose all your statue's health and the fight ends.</p>
+      <div class="callout">
+        The leader (the character you directly control) can pick up any weapon dropped on the battlefield — sword, spear, bow, or the powerful Miner's staff — and each one changes how you fight by hand.
+      </div>
+    </div>
+  </section>
+
+  <section id="gold">
+    <div class="section-inner">
+      <div class="kicker">Chapter Two</div>
+      <h2>Gold & Mining</h2>
+      <p>Gold is the only resource in the game, and it comes from one place: the mine at the back of your base. Send stickmen in to mine gold nuggets, and they'll carry it back to your statue automatically.</p>
+      <ul class="plain">
+        <li><strong>More miners, more income</strong> — but each one costs upkeep, so balance mining against army size.</li>
+        <li><strong>Statue upgrades</strong> raise your gold capacity and let you unlock stronger unit types.</li>
+        <li><strong>Archidons</strong> (archers) can be assigned to snipe enemy miners early to choke their economy.</li>
+      </ul>
+      <div class="callout">
+        A common opening: pull two or three swordsmen off mining duty into a small early rush, while keeping the rest of your miners working. Denying the enemy's gold slows every unit they can ever build.
+      </div>
+    </div>
+  </section>
+
+  <section id="units">
+    <div class="section-inner">
+      <div class="kicker">Chapter Three</div>
+      <h2>Core Unit Types</h2>
+      <p>Each unit counters another — this is the heart of Stick War's strategy. Know the matchups before you commit gold.</p>
+      <table class="unit-table">
+        <tr><th>Unit</th><th>Role</th><th>Strong against</th><th>Weak against</th></tr>
+        <tr><td><strong>Swordwrath</strong></td><td><span class="tag stone">Melee</span> cheap frontline</td><td>Archidons, unshielded units</td><td>Spearton formations</td></tr>
+        <tr><td><strong>Speartons</strong></td><td><span class="tag stone">Melee</span> shielded tank</td><td>Swordwrath, ranged fire</td><td>Magikill, giants</td></tr>
+        <tr><td><strong>Archidons</strong></td><td><span class="tag gold">Ranged</span> chip damage</td><td>Miners, unprotected lines</td><td>Fast melee rushes</td></tr>
+        <tr><td><strong>Magikill</strong></td><td><span class="tag blood">Magic</span> area damage</td><td>Grouped units, Speartons</td><td>Direct melee pressure</td></tr>
+        <tr><td><strong>Giants</strong></td><td><span class="tag blood">Heavy</span> siege unit</td><td>Statues, tanky lines</td><td>Swarms, sustained archer fire</td></tr>
+      </table>
+      <p style="margin-top:18px;">Layer these in order — Speartons up front to absorb hits, Swordwrath to punch through gaps, Archidons and Magikill behind to deal damage from safety, and a Giant when you can afford one to smash the front line open.</p>
+    </div>
+  </section>
+
+  <section id="progression">
+    <div class="section-inner">
+      <div class="kicker">Chapter Four</div>
+      <h2>Campaign Progression</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div class="step-body">
+            <h3>Learn the lane</h3>
+            <p>Early levels teach mining and basic swordsman combat. Focus on keeping your miners alive and your gold flowing before spending on upgrades.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div class="step-body">
+            <h3>Unlock new weapons</h3>
+            <p>As you clear missions, spears, bows, and magic staves become available. Each opens a new unit type and a new leader weapon.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div class="step-body">
+            <h3>Upgrade your statue</h3>
+            <p>Statue upgrades raise gold capacity and unlock advanced troops like Giants and Magikill. Prioritize this whenever gold is spare between fights.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <div class="step-body">
+            <h3>Take the enemy nations</h3>
+            <p>Later chapters pit you against rival nations, each with a signature unit and a different battlefield gimmick. Study each one's strongest unit before engaging.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="section-inner">
+      <div class="kicker">Chapter Five</div>
+      <h2>Battle Tips</h2>
+      <div class="tip-grid">
+        <div class="tip-card">
+          <h4>Control the leader</h4>
+          <p>Your leader hits harder than any single unit. Dive in to finish off weakened enemies, then retreat before you're swarmed.</p>
+        </div>
+        <div class="tip-card">
+          <h4>Don't overextend</h4>
+          <p>Pushing your whole army forward leaves your statue undefended. Keep a small guard at home, especially against Giants.</p>
+        </div>
+        <div class="tip-card">
+          <h4>Mix your army</h4>
+          <p>An army of one unit type always loses to a mixed one. Combine tanks, damage, and ranged support before every push.</p>
+        </div>
+        <div class="tip-card">
+          <h4>Watch enemy gold</h4>
+          <p>If the enemy statue's gold count is climbing fast, expect a big unit soon — bring shields or spears to the front.</p>
+        </div>
+        <div class="tip-card">
+          <h4>Use terrain pauses</h4>
+          <p>Pull your army back to regroup near your statue if a fight is going badly — statues deal damage too and can turn a losing fight around.</p>
+        </div>
+        <div class="tip-card">
+          <h4>Save for the big spell</h4>
+          <p>Magikill's area spell is strongest against grouped enemies. Hold it until the enemy has clumped up rather than firing on the first target you see.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  FIELD MANUAL — STICK WAR: LEGACY &middot; FOR STRATEGISTS, BY STRATEGISTS
+</footer>
+
+</body>
+</html>
